@@ -38,4 +38,7 @@ public class UserViewModel extends AndroidViewModel {
     public LiveData<MyUser> login(String email, String password) {
         return repository.login(email , password);
     }
+
+    public void insert(MyUser myUser) {
+    }
 }
