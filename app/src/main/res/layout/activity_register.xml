@@ -64,4 +64,5 @@
         android:layout_height="wrap_content"
         android:layout_margin="20dp"
         android:text="Already have an account? Sign In" />
+
 </LinearLayout>

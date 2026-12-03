@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.ramzifah.newproject.R;
@@ -79,10 +80,10 @@ public class signIn extends AppCompatActivity {
 
         // 3. استعمال العملية login التابعة لـ UserViewModel الخاص بالمستعمل
         // MyUser والتي تعيد null إن لم يكن المستعمل موجودا حسب الايميل وكلمة السر
-        MyUser user = userViewModel.login(email, password);
+        LiveData<MyUser> user = userViewModel.login(email, password);
 
         if (user != null) {
-            Toast.makeText(this, "Welcome, " + user.fullName, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Welcome, " + user.getValue().getFullName(), Toast.LENGTH_SHORT).show();
             // الانتقال من شاشة تسجيل الدخول إلى شاشة إضافة المهمة (ActivityAddTask)
             Intent intent = new Intent(signIn.this, Activityhomescreen.class);
             startActivity(intent);

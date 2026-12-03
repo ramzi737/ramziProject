@@ -4,8 +4,11 @@ import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -25,7 +28,7 @@ public class Activityhomescreen extends AppCompatActivity {
     private EditText etDescription;
     private EditText etPriority;
     private Button btnSaveTask;
-
+private Spinner spnrOperations;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -38,13 +41,12 @@ public class Activityhomescreen extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
+        spnrOperations = findViewById(R.id.spnrOperations);
+        String[] goals = {"Cutting", "Bulking", "Maintenance"};
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, goals);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spnrOperations.setAdapter(adapter);
         // ربط متغيرات الجافا بعناصر الواجهة في ملف الـ XML باستخدام المعرّف (ID)
-        textView = findViewById(R.id.textView);
-        etTitle = findViewById(R.id.etTitle);
-        etDescription = findViewById(R.id.etDescription);
-        etPriority = findViewById(R.id.etPriority);
-        btnSaveTask = findViewById(R.id.btnSaveTask);
     }
     @Override // دالة لإنشاء وبناء قائمة الخيارات العلويّة (Options Menu)
     public boolean onCreateOptionsMenu(Menu menu)
