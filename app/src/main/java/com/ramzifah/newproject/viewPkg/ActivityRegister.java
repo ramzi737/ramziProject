@@ -103,10 +103,13 @@ public class ActivityRegister extends AppCompatActivity {
         myUser.setPhone(phone);
 
         // 4. إدراج المستخدم في قاعدة البيانات عبر الـ UserViewModel والانتقال إلى شاشة تسجيل الدخول
-        userViewModel.insert(myUser);
-        Toast.makeText(this, "Registration successful!", Toast.LENGTH_SHORT).show();
-        Intent intent = new Intent(ActivityRegister.this, signIn.class);
-        startActivity(intent);
-        finish();
+        userViewModel.registerUser(myUser).observe(this,user->{
+            if(user!=null)
+            Toast.makeText(this, "Registration successful!", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(ActivityRegister.this, signIn.class);
+            startActivity(intent);
+            finish();
+        });
+
     }
 }
