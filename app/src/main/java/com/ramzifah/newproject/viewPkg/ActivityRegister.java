@@ -102,14 +102,21 @@ public class ActivityRegister extends AppCompatActivity {
         myUser.setFullName(name);
         myUser.setPhone(phone);
 
-        // 4. إدراج المستخدم في قاعدة البيانات عبر الـ UserViewModel والانتقال إلى شاشة تسجيل الدخول
-        userViewModel.registerUser(myUser).observe(this,user->{
-            if(user!=null)
-            Toast.makeText(this, "Registration successful!", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(ActivityRegister.this, signIn.class);
-            startActivity(intent);
-            finish();
+        // الخطوة 4: إرسال طلب التسجيل ومراقبة LiveData<MyUser> المباشرة
+        userViewModel.registerUser(myUser).observe(this, user -> {
+            if (user != null) {
+                // الخطوة 6أ: نجاح التسجيل
+                String welcomeMsg = "Registration successful!";
+                if (user.getFullName() != null) {
+                    welcomeMsg += " Welcome " + user.getFullName();
+                }
+                Toast.makeText(ActivityRegister.this, welcomeMsg, Toast.LENGTH_LONG).show();
+                finish(); // إغلاق شاشة التسجيل بعد النجاح
+            } else {
+                // الخطوة 6ب: فشل التسجيل
+                Toast.makeText(ActivityRegister.this, "Registration failed", Toast.LENGTH_LONG).show();
+            }
         });
 
-    }
+}
 }
