@@ -1,7 +1,5 @@
 package com.ramzifah.newproject.viewPkg;
 
-import static android.app.ProgressDialog.show;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
@@ -14,7 +12,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.ramzifah.newproject.R;
@@ -56,7 +53,7 @@ public class signIn extends AppCompatActivity {
 
         /**
          * يقوم بالتحقق من صحة الحقول المدخلة، استدعاء عملية تسجيل الدخول،
-         * عند النجاح والانتقال لـ ActivityAddTask وإدارة النتيجة (نجاح أو فشل) عبر Toast
+         * عند النجاح والانتقال لـ Activityhomescreen وإدارة النتيجة (نجاح أو فشل) عبر Toast
          */
 
     }
@@ -78,18 +75,19 @@ public class signIn extends AppCompatActivity {
             return;
         }
 
-        // 3. استعمال العملية login التابعة لـ UserViewModel الخاص بالمستعمل
-        // MyUser والتي تعيد null إن لم يكن المستعمل موجودا حسب الايميل وكلمة السر
-        LiveData<MyUser> user = userViewModel.login(email, password);
-
-        if (user != null) {
-            Toast.makeText(this, "Welcome, " + user.getValue().getFullName(), Toast.LENGTH_SHORT).show();
-            // الانتقال من شاشة تسجيل الدخول إلى شاشة إضافة المهمة (ActivityAddTask)
-            Intent intent = new Intent(signIn.this, Activityhomescreen.class);
-            startActivity(intent);
-            finish();
-        } else {
-            Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show();
-        }
+        // 3. مراقبة عملية تسجيل الدخول عبر LiveData القادمة من UserViewModel لأنها عملية غير متزامنة (Async)
+        userViewModel.login(email, password).observe(this, user -> {
+            if (user != null) {
+                // إذا تم العثور على المستخدم بنجاح
+                Toast.makeText(this, "Welcome, " + user.fullName, Toast.LENGTH_SHORT).show();
+                // الانتقال من شاشة تسجيل الدخول إلى الشاشة الرئيسية (Activityhomescreen)
+                Intent intent = new Intent(signIn.this, Activityhomescreen.class);
+                startActivity(intent);
+                finish();
+            } else {
+                // إذا فشل تسجيل الدخول (البيانات خاطئة)
+                Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 }

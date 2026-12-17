@@ -65,9 +65,10 @@ public class UserRepository {
                         user.setFirestoreUid(uid); // حفظ الـ UID داخل كائن المستخدم
                         // المرحلة 5: حفظ بيانات المستخدم كاملة في Firestore ضمن مجموعة "users"
                         // المستند يُنشأ بنفس الـ UID لضمان الربط بين Auth و Firestore
-                        db.collection("users").document(uid).set(user)
-                                .addOnSuccessListener(aVoid -> userLiveData.setValue(user)) // نجاح الحفظ
-                                .addOnFailureListener(e -> userLiveData.setValue(null));     // فشل الحفظ
+                        userLiveData.setValue(user);
+//                        db.collection("users").document(uid).set(user)
+//                                .addOnSuccessListener(aVoid -> userLiveData.setValue(user)) // نجاح الحفظ
+//                                .addOnFailureListener(e -> userLiveData.setValue(null));     // فشل الحفظ
                     } else {
                         userLiveData.setValue(null);// فشل إنشاء الحساب في Authentication (بريد مكرر، كلمة مرور ضعيفة...)
                     }
@@ -90,18 +91,21 @@ public class UserRepository {
                 String uid = mAuth.getCurrentUser().getUid();
                 // المرحلة 5: جلب بيانات المستخدم الكاملة من Firestore
                 // المستند يُقرأ من مجموعة "users" باستخدام الـ UID كمعرّف
-                db.collection("users").document(uid).get()
-                        .addOnCompleteListener(firestoreTask -> {
-                            if (firestoreTask.isSuccessful() && firestoreTask.getResult() != null &&
-                                    firestoreTask.getResult().exists()) {
-                                // المرحلة 6أ: المستند موجود - تحويله إلى كائن MyUser وإرساله
-                                MyUser fetchedUser = firestoreTask.getResult().toObject(MyUser.class);
-                                userLiveData.setValue(fetchedUser);//هذه النتيجة ستصل لجواب ال observe
-                            } else {
-                                // المرحلة 6ب: فشل الجلب أو المستند غير موجود - إرسال null
-                                userLiveData.setValue(null);//هذه النتيجة ستصل لجواب ال observe
-                            }
-                        });
+                MyUser user=new MyUser();
+                user.setFirestoreUid(uid);
+                userLiveData.setValue(user);
+//                db.collection("users").document(uid).get()
+//                        .addOnCompleteListener(firestoreTask -> {
+//                            if (firestoreTask.isSuccessful() && firestoreTask.getResult() != null &&
+//                                    firestoreTask.getResult().exists()) {
+//                                // المرحلة 6أ: المستند موجود - تحويله إلى كائن MyUser وإرساله
+//                                MyUser fetchedUser = firestoreTask.getResult().toObject(MyUser.class);
+//                                userLiveData.setValue(fetchedUser);//هذه النتيجة ستصل لجواب ال observe
+//                            } else {
+//                                // المرحلة 6ب: فشل الجلب أو المستند غير موجود - إرسال null
+//                                userLiveData.setValue(null);//هذه النتيجة ستصل لجواب ال observe
+//                            }
+//                        });
             } else {
                 // فشل تسجيل الدخول (بريد أو كلمة مرور غير صحيحة)
                 userLiveData.setValue(null);
